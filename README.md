@@ -1,73 +1,57 @@
-# Rotten Potatoes (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
+# Rotten Potatoes — Assignment #1 (Iteration 0)
 
-Template repository for Lab L1 (310-2205 Software Engineering, semester 2/2569).
+[![CI](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/actions/workflows/ci.yml)
 
-![ci](https://github.com/<you>/<repo>/actions/workflows/ci.yml/badge.svg)
+วิชา 310-2205 Software Engineering • สมาชิกคู่: [Nightlynight24](https://github.com/Nightlynight24) (จีน — 6810301002, Account A / Customer Proxy) และ [Kiadtisak05](https://github.com/Kiadtisak05) (นิว — 6810301018, Account B)
 
-แก้ `<you>/<repo>` ในบรรทัดบนเป็นชื่อ GitHub และชื่อ repository ของคุณ
-(Replace `<you>/<repo>` above with your GitHub user and repository name.)
+## 1. Product Vision และหลักฐานจากลูกค้า
+Rotten Potatoes ช่วยให้ผู้ชมและผู้ปกครองค้นหา กรองภาพยนตร์ตามเรต MPAA เรียงตามปีฉาย และดูรายละเอียดภาพยนตร์ได้รวดเร็วในหน้าเดียว โดยไม่ต้องเปิดดูทีละเรื่อง
 
-## เริ่มที่นี่ (Start here)
+- **สถานะหลักฐานลูกค้า:** Confirmed (22 ธันวาคม 2569) โดย `Nightlynight24` ในบทบาท Customer Proxy
+- **เอกสารหลักฐานและขอบเขต:** [docs/customer-evidence.md](docs/customer-evidence.md)
 
-1. เข้าสู่ระบบ GitHub แล้วกดปุ่ม **Use this template** ด้านขวาบน เลือก **Create a new repository**
-2. Owner = บัญชีของคุณ, Repository name = `rottenpotatoes-<รหัสนักศึกษา>`, Public, ไม่ติ๊ก Include all branches แล้วกด **Create repository from template**
-3. เปิด IntelliJ IDEA กด **Clone Repository**, เลือก GitHub ด้านซ้าย, เลือก repository ใหม่ของคุณ, กด Clone แล้วกด **Trust Project**
-4. เปิด Terminal ใน IntelliJ แล้วรัน `./mvnw -B verify` (Windows: `mvnw.cmd -B verify`) ต้องจบด้วย `BUILD SUCCESS`
-5. ทำ Lab L1 ตามสไลด์ แล้วกรอก `docs/L1.md`
+## 2. User Stories (6 ข้อ — ผ่าน SMART), Lo-Fi Storyboards และ Velocity
+แต่ละ Issue มีโครงสร้าง `As a / So that / I want`, Acceptance Criteria (Happy Path & Sad Path), Story Points (ทุกใบ ≤ 3 points), Rank, Priority และ Timebox ชัดเจน
 
-(Sign in, use this template to create `rottenpotatoes-<student id>` under your own account, clone it in IntelliJ IDEA, run `./mvnw -B verify`, then follow the L1 slides.)
+| Story (GitHub Issue) | Points | Rank | Priority | Timebox | สถานะบน Board | Lo-Fi Storyboard |
+|---|---:|---:|---|---|---|---|
+| [US01 – Filter movies by rating](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/3) | 2 | 1 | High | Iteration 1 | Delivered | [ภาพ US01](docs/lofi/us01-filter-by-rating.jpg) |
+| [US02 – Add new movie entry](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/4) | 3 | 2 | High | Iteration 1 | Backlog | [ภาพ US02](docs/lofi/us02-add-new-movie.jpg) |
+| [US03 – Sort movies newest first](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/5) | 2 | 3 | High | Iteration 1 | Delivered | — |
+| [US04 – View movie details](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/6) | 2 | 4 | Medium | Iteration 2 | Delivered | [ภาพ US04](docs/lofi/us04-view-movie-details.jpg) |
+| [US05 – Search movies by part of a title](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/7) | 3 | 5 | Medium | Iteration 2 | Backlog | — |
+| [US06 – Clear the rating filter](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/issues/8) | 1 | 6 | Low | Iteration 3 | Backlog | — |
 
-## วิธี build
+- **ผลรวม Story Points:** ทั้งหมด 6 ข้อ = **13 points** (5 อันดับแรก `US01 → US02 → US03 → US04 → US05` = **10 points**)
+- **Story Cards:** [docs/lofi/story-cards.jpg](docs/lofi/story-cards.jpg) (รวมเข้า `main` ผ่าน [PR #2](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/pull/2))
+- **Confirmed Velocity (Iteration 0):** **0 points** *(นับเฉพาะ Story ที่ Customer Proxy ตรวจรับและย้ายเข้าคอลัมน์ `Accepted` บน Board แล้วเท่านั้น ปัจจุบัน `US01`, `US03`, `US04` รวม 6 points อยู่ในคอลัมน์ `Delivered` รอ Customer Proxy ตรวจรับ)*
 
-How to build. Requires JDK 25 (check with `java -version`).
+## 3. หลักฐานการทดสอบ BDD และ CI (3 ไฟล์ `.feature` บน Domain Class)
+รันทดสอบอัตโนมัติด้วย Cucumber + JUnit 6 + AssertJ + JaCoCo + Checkstyle ใน [GitHub Actions](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/actions) (`./mvnw -B verify` ผ่านครบ 49 tests, 6 Cucumber Scenarios, Coverage ผ่าน และ 0 Checkstyle violations):
 
-```bash
-./mvnw -B verify      # macOS / Linux
-mvnw.cmd -B verify    # Windows
-```
-
-## โครงสร้าง
-
-Project structure.
-
-```
-.devcontainer/devcontainer.json   ตั้งค่า Dev Container / Codespaces (JDK 25)
-.github/workflows/ci.yml          CI: build + test + coverage ทุกครั้งที่ push
-.mvn/wrapper/, mvnw, mvnw.cmd     Maven Wrapper (ไม่ต้องติดตั้ง Maven เอง)
-docs/L1.md                        lab passport ของ L1 ที่ต้องกรอก
-docs/AI_LOG.md                    บันทึกการใช้ AI
-pom.xml                           ไฟล์ build: Java 25, Spring Boot 4.1.2, JaCoCo, Checkstyle
-src/main/java/.../Greeting.java   class ตัวอย่างให้ build เขียวตั้งแต่วันแรก
-src/test/java/.../GreetingTest.java  test ตัวอย่าง (JUnit 6 + AssertJ)
-```
-
-## L1 checklist
-
-Lab L1 checklist.
-
-- [ ] build เขียว: `./mvnw -B verify` ผ่านบนเครื่องของคุณ (build is green)
-- [ ] commit แดง: เพิ่ม `FizzBuzzTest` แล้ว commit ตอนที่ test ยังไม่ผ่าน (red commit)
-- [ ] commit เขียว: เขียน `FizzBuzz` ให้ test ผ่าน แล้ว commit (green commit)
-- [ ] push แล้ว CI เขียวบน GitHub (push and CI is green)
-- [ ] กรอก `docs/L1.md` ครบ (lab passport filled in)
-
-## ที่มาของเครื่องมือ
-
-Where the tools come from. ทุกรายการดาวน์โหลดจากผู้พัฒนาโดยตรงผ่าน HTTPS (checked 6 Nov 2026).
-
-| เครื่องมือ (tool) | ผู้ดูแล (maintainer) | แหล่ง (source) |
+| Story | ไฟล์ Feature | พฤติกรรมที่ทดสอบ (Happy & Sad Path) |
 |---|---|---|
-| JDK 25 Eclipse Temurin | Eclipse Adoptium | adoptium.net; Windows `winget install EclipseAdoptium.Temurin.25.JDK`; macOS `brew install --cask temurin@25` |
-| Git | Git project, Git for Windows | git-scm.com (macOS: Xcode Command Line Tools) |
-| IntelliJ IDEA (free, unified since 2025.3) | JetBrains | jetbrains.com/idea |
-| Apache Maven 3.9.11 | Apache Software Foundation | `mvnw` downloads it from repo.maven.apache.org and checks the SHA-256 pinned in `.mvn/wrapper/maven-wrapper.properties` |
-| Spring Boot 4.1.2, JUnit 6.0.3, AssertJ 3.27.7, Mockito 5.23.0, JaCoCo 0.8.14, maven-checkstyle-plugin 3.6.0 | Spring team (Broadcom), JUnit, AssertJ, Mockito, EclEmma, Apache Maven, Checkstyle | Maven Central, versions from the Spring Boot BOM (`./mvnw dependency:tree`) |
-| GitHub Actions `actions/checkout@v7`, `actions/setup-java@v6`, `actions/upload-artifact@v7` | GitHub | github.com/actions |
-| Dev container `mcr.microsoft.com/devcontainers/java:25`; VS Code extensions Extension Pack for Java (Microsoft), Spring Boot Tools (VMware), Cucumber (Cucumber) | Microsoft, VMware, Cucumber | mcr.microsoft.com, marketplace.visualstudio.com |
+| US01 | [movie_filter.feature](src/test/resources/features/movie_filter.feature) | กรองหนังตามเรต (PG-13) และกรณีไม่มีหนังเรตที่เลือก (G) |
+| US03 | [movie_sort.feature](src/test/resources/features/movie_sort.feature) | เรียงหนังใหม่สุดก่อน และกรณีคลังหนังว่าง |
+| US04 | [movie_details.feature](src/test/resources/features/movie_details.feature) | ค้นหา "Inception" ตรวจชื่อ/เรต/ปีฉาย และค้นหา "Avatar" แล้วไม่พบ ([PR #9](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/pull/9)) |
 
-ถ้าเพิ่ม dependency ใหม่ ให้ตรวจผู้ดูแลและแหล่งแบบเดียวกัน แล้วบันทึกใน `docs/L1.md` (Before adding a dependency, check its maintainer and source the same way and record it.)
+## 4. Project Board และตารางความเสี่ยง (Risk Register)
+- **GitHub Project Board (Public):** [Rotten Potatoes - Assignment 1](https://github.com/users/Kiadtisak05/projects/2/views/1) — แสดง 6 คอลัมน์ตาม State Machine (`Icebox → Backlog → Started → Finished → Delivered → Accepted`)
+- **แผนงานและตารางความเสี่ยง (Risk Register):** [docs/PM-A1.md](docs/PM-A1.md) (รวมเข้า `main` ผ่าน [PR #10](https://github.com/Kiadtisak05/Assignment_1-6810301002-6810301018/pull/10))
 
-## นโยบาย AI ขั้น R0
+## 5. วิธีรันตรวจสอบในเครื่อง (JDK 25)
+```powershell
+# Windows PowerShell
+.\mvnw.cmd -B verify
 
-AI policy, level R0: ถามให้ AI อธิบายได้ แต่ห้ามวางcode หรือ test ที่ AI เขียนให้ และให้เขียนบรรทัด `AI used for: … / none` ใน `docs/L1.md`
-(Ask AI to explain, never paste AI-written code or tests; record it in the `AI used for:` line.)
+# macOS / Linux
+./mvnw -B verify
+```
+
+## 6. การเปิดเผยการใช้ AI (AI Disclosure — กติกาขั้น R1)
+ทีมเปิดเผยการใช้ผู้ช่วย AI ในการร่างเอกสาร, ไฟล์ `movie_details.feature`, `MovieSteps.java` และ `README.md` โดยทีมอ่านตรวจสอบทุกบรรทัด รัน `./mvnw -B verify` ผ่านสีเขียวและ 0 Checkstyle violations และรีวิวผ่าน Pull Request ทุกครั้ง ดูรายละเอียดใน [docs/AI_LOG.md](docs/AI_LOG.md)
+
+## 7. เอกสารอ้างอิง (References)
+1. Fox, A., & Patterson, D. (2021). *Engineering Software as a Service: An Agile Approach Using Cloud Computing* (2nd ed.). Pogo Press. — ใช้อ้างอิงหลักการเขียน User Stories แบบ SMART, การแตก Story, State Machine ของ Board และ Velocity
+2. Cucumber. [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) — ใช้อ้างอิงโครงสร้าง `Feature`, `Scenario` และ `Given / When / Then` สำหรับชุดทดสอบ BDD
+3. GitHub Docs. [About continuous integration](https://docs.github.com/en/actions/get-started/continuous-integration) — ใช้อ้างอิงการตั้งค่า GitHub Actions CI Workflow และ Status Badge บน `README.md`
