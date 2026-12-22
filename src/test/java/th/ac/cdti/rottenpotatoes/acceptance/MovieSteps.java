@@ -75,6 +75,7 @@ public class MovieSteps {
     assertThat(shown).isEmpty();
   }
 
+  /** Verifies title, rating label, and release year of the selected movie. */
   @Then("I should see movie details with title {string}, rating {string}, and release year {int}")
   public void shouldSeeMovieDetails(String title, String label, int year) {
     assertThat(selectedMovie).isPresent();
