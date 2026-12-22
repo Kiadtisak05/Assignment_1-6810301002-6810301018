@@ -8,18 +8,20 @@ import io.cucumber.java.en.When;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import th.ac.cdti.rottenpotatoes.domain.Movie;
 import th.ac.cdti.rottenpotatoes.domain.MovieCatalog;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 
 /**
- * Step definitions for movie_filter.feature, run directly against the
- * plain-Java domain.
+ * Step definitions for movie_filter, movie_sort, and movie_details features,
+ * run directly against the plain-Java domain.
  */
 public class MovieSteps {
 
   private final List<Movie> movies = new ArrayList<>();
   private List<String> shown;
+  private Optional<Movie> selectedMovie;
 
   @Given("a movie {string} rated {string} released in {int} is in the catalog")
   public void addMovieToTheCatalog(String title, String label, int year) {
@@ -47,6 +49,12 @@ public class MovieSteps {
         .toList();
   }
 
+  /** Looks up a single movie by title for the details view. */
+  @When("I view details for the movie {string}")
+  public void viewDetailsForMovie(String title) {
+    selectedMovie = new MovieCatalog(movies).findByTitle(title);
+  }
+
   @Then("I should see {string}")
   public void shouldSee(String title) {
     assertThat(shown).contains(title);
@@ -65,5 +73,19 @@ public class MovieSteps {
   @Then("I should see no movies")
   public void shouldSeeNoMovies() {
     assertThat(shown).isEmpty();
+  }
+
+  @Then("I should see movie details with title {string}, rating {string}, and release year {int}")
+  public void shouldSeeMovieDetails(String title, String label, int year) {
+    assertThat(selectedMovie).isPresent();
+    Movie movie = selectedMovie.orElseThrow();
+    assertThat(movie.title()).isEqualTo(title);
+    assertThat(movie.rating().label()).isEqualTo(label);
+    assertThat(movie.releaseDate().getYear()).isEqualTo(year);
+  }
+
+  @Then("I should see that the movie was not found")
+  public void shouldSeeMovieNotFound() {
+    assertThat(selectedMovie).isEmpty();
   }
 }
